@@ -1,0 +1,194 @@
+name: 'Study Content'
+description: ''
+endpoints:
+  -
+    httpMethods:
+      - GET
+    uri: api/units
+    metadata:
+      groupName: 'Study Content'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: "Get the list of units for the current user's active subject."
+      description: 'Returns the subject name and its units with id, title, and order.'
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'string required Example: "Bearer your-access-token"'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+            "subject": "Mathematics",
+            "units": [
+              {"id": 1, "title": "Algebra", "order": 1},
+              {"id": 2, "title": "Geometry", "order": 2}
+            ]
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 404
+        content: |-
+          {
+            "message": "No active subject found for this user."
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/lessons/{unitId}'
+    metadata:
+      groupName: 'Study Content'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Get lessons belonging to a specific unit.'
+      description: 'Retrieves the lessons under a given unit by unit ID.'
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'string required Example: "Bearer your-access-token"'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      unitId:
+        name: unitId
+        description: 'The ID of the unit.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      unitId: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+            "unit": "Algebra",
+            "lessons": [
+              {"id": 1, "title": "Linear Equations", "order": 1},
+              {"id": 2, "title": "Quadratic Equations", "order": 2}
+            ]
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 404
+        content: |-
+          {
+            "message": "No query results for model [App\Models\Unit]."
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - GET
+    uri: 'api/lesson-content/{lessonId}'
+    metadata:
+      groupName: 'Study Content'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Get content resources for a specific lesson.'
+      description: 'Returns resources such as PDFs or videos related to the lesson.'
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'string required Example: "Bearer your-access-token"'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      lessonId:
+        name: lessonId
+        description: 'The ID of the lesson.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanUrlParameters:
+      lessonId: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters: []
+    cleanBodyParameters: []
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+            "lesson": "Linear Equations",
+            "contents": [
+              {
+                "id": 1,
+                "title": "Introduction PDF",
+                "file_url": "https://yourdomain.com/storage/lesson-materials/abc123.pdf",
+                "type": "pdf"
+              },
+              {
+                "id": 2,
+                "title": "Video Explanation",
+                "file_url": "https://yourdomain.com/storage/lesson-materials/xyz456.mp4",
+                "type": "video"
+              }
+            ]
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 404
+        content: |-
+          {
+            "message": "No query results for model [App\Models\UnitLesson]."
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []

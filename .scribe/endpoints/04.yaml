@@ -1,0 +1,287 @@
+name: 'Information Bank Exams'
+description: ''
+endpoints:
+  -
+    httpMethods:
+      - POST
+    uri: api/information-bank/start
+    metadata:
+      groupName: 'Information Bank Exams'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Retrieve random questions from the information bank for a specific subject.'
+      description: 'Returns a randomized list of questions from the information bank related to the given subject ID.'
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'string required Example: "Bearer your-access-token"'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      subject_id:
+        name: subject_id
+        description: 'The ID of the subject to fetch questions for.'
+        required: true
+        example: 3
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      limit:
+        name: limit
+        description: 'Optional number of questions to retrieve (default is 10).'
+        required: false
+        example: 15
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanQueryParameters:
+      subject_id: 3
+      limit: 15
+    bodyParameters:
+      subject_id:
+        name: subject_id
+        description: 'The <code>id</code> of an existing record in the subjects table.'
+        required: true
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      limit:
+        name: limit
+        description: 'Must be at least 1. Must not be greater than 100.'
+        required: false
+        example: 13
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      subject_id: 17
+      limit: 13
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+            "questions": [
+              {
+                "id": 101,
+                "type": "mcq",
+                "question_text": "Sample information bank question?",
+                "choices": [
+                  {"id": 1, "answer_text": "Option A"},
+                  {"id": 2, "answer_text": "Option B"}
+                ]
+              }
+            ]
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 422
+        content: |-
+          {
+            "message": "The subject_id field is required."
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
+    uri: api/information-bank/done
+    metadata:
+      groupName: 'Information Bank Exams'
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: "Submit student's completed information bank exam."
+      description: "Processes submitted answers, calculates results, and saves the student's exam record."
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'string required Example: "Bearer your-access-token"'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      examable_id:
+        name: examable_id
+        description: 'ID of related examable entity (e.g. subject or placement test).'
+        required: true
+        example: 5
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      examable_type:
+        name: examable_type
+        description: 'Morph type of the examable entity.'
+        required: true
+        example: App\Models\Subject
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      started_at:
+        name: started_at
+        description: 'The datetime when the exam started.'
+        required: true
+        example: '2025-07-28 14:00:00'
+        type: datetime
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      completed_at:
+        name: completed_at
+        description: 'The datetime when the exam was completed.'
+        required: true
+        example: '2025-07-28 14:30:00'
+        type: datetime
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      duration_seconds:
+        name: duration_seconds
+        description: 'Total time in seconds taken by student.'
+        required: true
+        example: 1800
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      answers:
+        name: answers
+        description: "List of student's submitted answers, structured per question type."
+        required: true
+        example:
+          - consequatur
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      'answers[].question_id':
+        name: 'answers[].question_id'
+        description: ''
+        required: true
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      'answers[].type':
+        name: 'answers[].type'
+        description: ''
+        required: true
+        example: true_false
+        type: string
+        enumValues:
+          - mcq
+          - true_false
+          - fill_blank
+          - essay
+          - match
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      'answers[].answer_id':
+        name: 'answers[].answer_id'
+        description: ''
+        required: false
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      'answers[].student_answer':
+        name: 'answers[].student_answer'
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      'answers[].user_matches':
+        name: 'answers[].user_matches'
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+    cleanBodyParameters:
+      examable_id: 5
+      examable_type: App\Models\Subject
+      started_at: '2025-07-28 14:00:00'
+      completed_at: '2025-07-28 14:30:00'
+      duration_seconds: 1800
+      answers:
+        - consequatur
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "summary": {
+              "accuracy_percentage": 80.0,
+              "correct_count": 40,
+              "wrong_count": 10,
+              "total": 50
+            },
+            "student_exam_id": 25,
+            "passed": true
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 422
+        content: |-
+          {
+            "success": false,
+            "message": "examable_id and examable_type are required"
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []

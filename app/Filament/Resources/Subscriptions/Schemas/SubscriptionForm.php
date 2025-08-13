@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Filament\Resources\Subscriptions\Schemas;
+
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Schemas\Schema;
+
+class SubscriptionForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                TextInput::make('name')
+                    ->required(),
+                Textarea::make('description')
+                    ->required()
+                    ->columnSpanFull(),
+                TextInput::make('duration_days')
+                    ->required()
+                    ->numeric(),
+                TextInput::make('price')
+                    ->required()
+                    ->numeric()
+                    ->prefix('$'),
+                Select::make('type')
+                    ->options(['general' => 'General', 'subject' => 'Subject'])
+                    ->required(),
+            ]);
+    }
+}

@@ -1,0 +1,322 @@
+name: Unit-Exams
+description: ''
+endpoints:
+  -
+    httpMethods:
+      - GET
+    uri: api/unit-exam/start
+    metadata:
+      groupName: Unit-Exams
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'Retrieve a randomized list of questions for a unit.'
+      description: |-
+        This endpoint returns a formatted collection of questions for the specified unit.
+        Question types may include MCQ, True/False, Matching, etc.
+
+        Requires authentication via Sanctum token.
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'string required Example: "Bearer your-access-token"'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters:
+      unit_id:
+        name: unit_id
+        description: 'The ID of the unit to get questions for.'
+        required: true
+        example: 5
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      limit:
+        name: limit
+        description: 'Optional number of questions to retrieve (default is 10).'
+        required: false
+        example: 15
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanQueryParameters:
+      unit_id: 5
+      limit: 15
+    bodyParameters:
+      unit_id:
+        name: unit_id
+        description: 'The <code>id</code> of an existing record in the units table.'
+        required: true
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      limit:
+        name: limit
+        description: 'Must be at least 1. Must not be greater than 100.'
+        required: false
+        example: 13
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      dummy:
+        name: dummy
+        description: 'No body parameters are required.'
+        required: false
+        example: unused
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+    cleanBodyParameters:
+      unit_id: 17
+      limit: 13
+      dummy: unused
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+            "questions": [
+              {
+                "id": 1,
+                "type": "mcq",
+                "question_text": "Sample question?",
+                "choices": [
+                  {"id": 1, "answer_text": "Option 1"},
+                  {"id": 2, "answer_text": "Option 2"}
+                ]
+              }
+            ]
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 422
+        content: |-
+          {
+            "message": "The unit_id field is required."
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
+  -
+    httpMethods:
+      - POST
+    uri: api/unit-exam/done
+    metadata:
+      groupName: Unit-Exams
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: "Submit a student's completed exam."
+      description: "This endpoint submits all exam answers and saves the student's exam record and result summary."
+      authenticated: true
+      custom: []
+    headers:
+      Authorization: 'string required Example: "Bearer your-access-token"'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters: []
+    cleanUrlParameters: []
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      examable_id:
+        name: examable_id
+        description: 'ID of the related exam entity.'
+        required: true
+        example: 5
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      examable_type:
+        name: examable_type
+        description: 'Morph type of the exam entity.'
+        required: true
+        example: App\Models\Subject
+        type: string
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      started_at:
+        name: started_at
+        description: 'The datetime when the exam started.'
+        required: true
+        example: '2025-07-28 14:00:00'
+        type: datetime
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      completed_at:
+        name: completed_at
+        description: 'The datetime when the exam was completed.'
+        required: true
+        example: '2025-07-28 14:30:00'
+        type: datetime
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      duration_seconds:
+        name: duration_seconds
+        description: 'Duration in seconds taken by student.'
+        required: true
+        example: 1800
+        type: integer
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      answers:
+        name: answers
+        description: 'List of submitted answers.'
+        required: true
+        example:
+          -
+            question_id: 12
+            type: mcq
+            answer_id: 5
+          -
+            question_id: 13
+            type: fill_blank
+            parts:
+              -
+                segment_id: 1
+                answer_text: 'Sample text'
+        type: 'string[]'
+        enumValues: []
+        exampleWasSpecified: true
+        nullable: false
+        custom: []
+      'answers[].question_id':
+        name: 'answers[].question_id'
+        description: ''
+        required: true
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      'answers[].type':
+        name: 'answers[].type'
+        description: ''
+        required: true
+        example: mcq
+        type: string
+        enumValues:
+          - mcq
+          - true_false
+          - fill_blank
+          - essay
+          - match
+        exampleWasSpecified: false
+        nullable: false
+        custom: []
+      'answers[].answer_id':
+        name: 'answers[].answer_id'
+        description: ''
+        required: false
+        example: 17
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      'answers[].student_answer':
+        name: 'answers[].student_answer'
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+      'answers[].user_matches':
+        name: 'answers[].user_matches'
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: true
+        custom: []
+    cleanBodyParameters:
+      examable_id: 5
+      examable_type: App\Models\Subject
+      started_at: '2025-07-28 14:00:00'
+      completed_at: '2025-07-28 14:30:00'
+      duration_seconds: 1800
+      answers:
+        -
+          question_id: 12
+          type: mcq
+          answer_id: 5
+        -
+          question_id: 13
+          type: fill_blank
+          parts:
+            -
+              segment_id: 1
+              answer_text: 'Sample text'
+    fileParameters: []
+    responses:
+      -
+        status: 200
+        content: |-
+          {
+            "success": true,
+            "summary": {
+              "accuracy_percentage": 72.5,
+              "correct_count": 29,
+              "wrong_count": 11,
+              "total": 40
+            },
+            "student_exam_id": 17,
+            "passed": true
+          }
+        headers: []
+        description: ''
+        custom: []
+      -
+        status: 422
+        content: |-
+          {
+            "success": false,
+            "message": "examable_id and examable_type are required"
+          }
+        headers: []
+        description: ''
+        custom: []
+    responseFields: []
+    auth: []
+    controller: null
+    method: null
+    route: null
+    custom: []
